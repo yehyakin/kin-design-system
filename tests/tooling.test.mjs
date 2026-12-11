@@ -43,11 +43,14 @@ test("Figma export is a create-only Variables REST payload", () => {
   const payload = JSON.parse(fs.readFileSync(path.join(root, "tokens", "kin.figma.variables.json"), "utf8"));
   assert.equal(dtcg.typography.micro.$value.fontSize.value, 11);
   assert.match(dtcg.typography.body.$value.fontFamily, /PingFang SC/);
+  assert.equal(dtcg.typography.body.$value.lineHeight, 22);
+  assert.equal(dtcg.color["dark-surface-hover"].$value.hex, "#ffffff0b");
   assert.deepEqual(dtcg.motion["duration-fast"].$value, { value: 140, unit: "ms" });
   assert.deepEqual(dtcg.motion["ease-standard"].$value, [0.2, 0, 0, 1]);
   assert.equal(dtcg.material["dark-edge-highlight"].$value.hex, "#ffffff08");
   assert.equal(dtcg.material["dark-shadow-floating"].$value, "0 18px 44px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.28)");
   assert.match(tailwind, /--font-body: Inter, Geist, "SF Pro Text"/);
+  assert.match(tailwind, /"SF Pro Text", -apple-system, BlinkMacSystemFont/);
   assert.match(tailwind, /--duration-fast: 140ms/);
   assert.match(tailwind, /--ease-standard: cubic-bezier\(0\.2, 0, 0, 1\)/);
   assert.match(tailwind, /--shadow-floating: var\(--material-dark-shadow-floating\)/);
