@@ -45,28 +45,48 @@ function generate(format) {
   if (result.status !== 0) {
     throw new Error(result.stderr || `designmd export failed for ${format} with exit code ${result.status}`);
   }
-  const generated = result.stdout.replace(/\r\n/g, "\n").trimEnd() + "\n";
-  if (format === "css-tailwind") {
-    const validFontStacks = generated.replace(
-      /(--font-[\w-]+:\s*)"((?:\\.|[^"\\])*)";/g,
-      (_, prefix, value) => `${prefix}${value.replaceAll('\\"', '"').replaceAll("\\\\", "\\")};`,
-    );
-    return `${validFontStacks.trimEnd()}\n\n${motionToCss(motionTokens)}\n${materialToCss(materialTokens)}`;
-  }
-  if (format === "dtcg") {
-    const payload = JSON.parse(generated);
-    payload.motion = motionToDtcg(motionTokens);
-    payload.material = materialToDtcg(materialTokens);
-    return `${JSON.stringify(payload, null, 2)}\n`;
-  }
-  return generated;
+  return result.stdout.replace(/\r\n/g, "\n").trimEnd();
 }
+
+function* tokenValues(group, prefix = "") {
+  for (const [name, token] of Object.entries(group ?? {})) {
+    if (name.startsWith("$")) continue;
+    const key = `${prefix}${name}`;
+    if ("$value" in token) yield [key, token.$value];
+    else yield* tokenValues(token, `${key}-`);
+  }
+}
+
+const tailwind = generate("css-tailwind");
+const dtcg = JSON.parse(generate("dtcg"));
+const cssValues = new Map(Array.from(tailwind.matchAll(/^\s*--([\w-]+): (.+);$/gm), ([, name, value]) => [name, value]));
+const fontStacks = new Map();
+for (const [name, value] of tokenValues(dtcg.color)) {
+  const color = cssValues.get(`color-${name}`);
+  if (value.alpha !== undefined && /^#[0-9a-f]{8}$/i.test(color)) {
+    value.hex = color.toLowerCase();
+    delete value.alpha;
+  }
+}
+for (const [name, value] of tokenValues(dtcg.typography)) {
+  if (value.fontFamily) fontStacks.set(name, value.fontFamily);
+  const lineHeight = cssValues.get(`leading-${name}`);
+  if (lineHeight !== undefined) value.lineHeight = Number.parseFloat(lineHeight);
+}
+dtcg.motion = motionToDtcg(motionTokens);
+dtcg.material = materialToDtcg(materialTokens);
+const css = tailwind.replace(/^(\s*--font-([\w-]+): ).+;$/gm,
+  (declaration, prefix, name) => fontStacks.has(name) ? `${prefix}${fontStacks.get(name)};` : declaration);
+const exports = {
+  "css-tailwind": `${css}\n\n${motionToCss(motionTokens)}\n${materialToCss(materialTokens)}`,
+  dtcg: `${JSON.stringify(dtcg, null, 2)}\n`,
+};
 
 fs.mkdirSync(outputDirectory, { recursive: true });
 const drift = [];
 
 for (const target of targets) {
-  const output = target.header + generate(target.format);
+  const output = target.header + exports[target.format];
   const destination = path.join(outputDirectory, target.file);
 
   if (checkOnly) {
