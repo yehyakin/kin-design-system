@@ -16,6 +16,7 @@ import { compareCodePoints, sha256ExactBytes } from "./lib/canonical-content.mjs
 import { normalizeRepositoryPath, resolveExistingPathWithin } from "./lib/safe-path.mjs";
 import { scanGeneratedArtifact } from "./lib/safe-generated-content.mjs";
 import { THEME_KEYS, THEME_MODES } from "./lib/theme-tokens.mjs";
+import { colorHex } from "./lib/dtcg-values.mjs";
 
 function relativePath(root, target) {
   return path.relative(root, target).replaceAll("\\", "/") || ".";
@@ -512,8 +513,10 @@ export function validateAgentDistribution({
       const contrast = snapshotByMode.get(`${locale.id}|${theme}|more`);
       if (!base || !contrast) continue;
       for (const key of THEME_KEYS) {
-        const baseToken = expected.context.tokens.color[`${theme}-${key}`]?.$value?.hex?.toLowerCase();
-        const override = expected.context.tokens.color[`contrast-${theme}-${key}`]?.$value?.hex?.toLowerCase();
+        const baseValue = expected.context.tokens.color[`${theme}-${key}`]?.$value;
+        const overrideValue = expected.context.tokens.color[`contrast-${theme}-${key}`]?.$value;
+        const baseToken = baseValue ? colorHex(baseValue) : undefined;
+        const override = overrideValue ? colorHex(overrideValue) : undefined;
         if (base.colors[key] !== baseToken) findings.push(`${locale.id}/${theme}: ${key} does not match its base Token`);
         if (contrast.colors[key] !== (override ?? baseToken)) findings.push(`${locale.id}/${theme}/more: ${key} is not the base theme plus reviewed contrast overrides`);
       }
