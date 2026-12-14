@@ -31,7 +31,7 @@ source:
   contract_path: "DESIGN.md"
   checksum_algorithm: "sha256"
   checksum: "887a0843f09c7506582e4417a859fb82e40b38c4cbbe5091a8e62de8549759fc"
-  input_set_checksum: "86c9ba4f4fc6e00daa2714c71c19758480cc04aec427c042f0dcea666647c0da"
+  input_set_checksum: "6ba8df9572c047ea111e4b2955938ff16e62c46e44d1f1f33ba473808a8016fe"
   ref: "main"
   revision_status: "mutable"
 manifest_locator: "design-manifest.json"

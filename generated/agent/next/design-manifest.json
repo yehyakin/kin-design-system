@@ -18,7 +18,7 @@
     "contract_path": "DESIGN.md",
     "checksum_algorithm": "sha256",
     "checksum": "887a0843f09c7506582e4417a859fb82e40b38c4cbbe5091a8e62de8549759fc",
-    "input_set_checksum": "86c9ba4f4fc6e00daa2714c71c19758480cc04aec427c042f0dcea666647c0da",
+    "input_set_checksum": "6ba8df9572c047ea111e4b2955938ff16e62c46e44d1f1f33ba473808a8016fe",
     "ref": "main",
     "revision_status": "mutable",
     "inputs": [
@@ -95,12 +95,12 @@
       {
         "path": "integrations/catalog.json",
         "role": "machine-catalog",
-        "sha256": "80d27b7fbc4f17b57b9a52c43685227884527376fe05aa923924b32ce38f444d"
+        "sha256": "12bd67e03fd273b4b30bf7902b0dad3239c63da8c0c8d28008156444dfe15164"
       },
       {
         "path": "package.json",
         "role": "lifecycle-metadata",
-        "sha256": "c92d765b86d414f33b729e5198fd2735ecb4fd1279576f233569a03afe998a7d"
+        "sha256": "47ff6cbaca448b603a3ef845aaa44423c33f7a5fd9cb325ad879ce703fb4471c"
       },
       {
         "path": "pages/catalog.json",
@@ -135,7 +135,7 @@
       {
         "path": "tokens/kin.tokens.json",
         "role": "generated-token-source",
-        "sha256": "096492e1313b9e93c13e8bbfa15007c4e55737b431a8b8b16735f6e51190147a"
+        "sha256": "5a0756685a3176d2d41d1d347864d1d77b386718ab7100ed5d2c569db992b242"
       }
     ]
   },
@@ -308,7 +308,7 @@
         "runtime-integrated": 7,
         "visual-integrated": 1
       },
-      "source_sha256": "80d27b7fbc4f17b57b9a52c43685227884527376fe05aa923924b32ce38f444d"
+      "source_sha256": "12bd67e03fd273b4b30bf7902b0dad3239c63da8c0c8d28008156444dfe15164"
     },
     "recipes": null
   },
@@ -329,7 +329,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.dark.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "b5eb2a0686ed870509f1e63545bee4103481e7ca9ea319b5964a7eda37d1898e"
+      "sha256": "ccbfde5655843430956464049a746c0e068009c035903f7dee5b1687ea4fec3d"
     },
     {
       "id": "design-en-dark",
@@ -342,7 +342,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.dark.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "5cca5fb43851aa1ce0fec13937e1c47e569ff25b2c553e9b1566341e89c54d9a"
+      "sha256": "e6c36a9916e2c011eb94c5e872f9690ce5d4129cb52e176e5668571ed0406c09"
     },
     {
       "id": "design-en-light-high-contrast",
@@ -355,7 +355,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "0b8fe0c3c3a85799eae56c56c69107830dc5cac68e1675b03bafe335ec193b89"
+      "sha256": "56896ea0367f330fb0b9986941addf512616b7da0f0b46f85cbbf97f32ddb32d"
     },
     {
       "id": "design-en-light",
@@ -368,7 +368,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "b2dfbc50149980401af30c2b9196082cc870d23bf7e8f3014a263c8ee10f1acf"
+      "sha256": "8e831dc59fa3c5cbb8c1e2f1f14bef530db7fd9f031ab381d9214c7dcc634423"
     },
     {
       "id": "schema-alias_manifest",
@@ -451,7 +451,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.dark.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "bfc7cc1a43207d900b8e277ecb68324e579b6adfb5a36e330b9a43b14fc118b9"
+      "sha256": "150e285f450a4fdcce470d10630185e56d1dde02dd164c5ba2cc7facb933c843"
     },
     {
       "id": "design-zh-cn-dark",
@@ -464,7 +464,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.dark.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "2442394b3fbc29480b87c131807a0c7a315a36372b95416ca64edafb15df2c14"
+      "sha256": "e916ce7cff7475864cff740f3d65d2570490c42628ce6f3767ee27400a789c20"
     },
     {
       "id": "design-zh-cn-light-high-contrast",
@@ -477,7 +477,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "3239800e775af8eed219e1a1b8faabe0859d02fe574f285090bfbdf7fe874dce"
+      "sha256": "fd40d367ee72a7fcc9e5c3add5bfe9f616f07babdc841fc50113c31e07394a15"
     },
     {
       "id": "design-zh-cn-light",
@@ -490,7 +490,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "bbc90f4f3d49cce34e10d525f05db75c5fe6928c8dcd4cc4c8fe5dcbce9ad824"
+      "sha256": "731ac778a70a5a8c9b059c7521576e95e1661ad11ff67c24765eb9125c679671"
     }
   ]
 }

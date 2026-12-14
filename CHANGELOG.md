@@ -6,6 +6,7 @@ The project follows semantic versioning for normative design documentation.
 
 ## Unreleased
 
+- Updated development tooling to `@google/design.md@0.5.0` with Zod 4, Lucide integration pins to 1.89.0, and the private Virtuoso adapter's exact optional peer to `react-virtuoso@4.18.25`. Consumers must install the matching Virtuoso version.
 - Updated the Lucide integration pins to 1.87.0 and Playwright development coverage to 1.65.2.
 - Updated Lucide integration pins to 1.81.0 and the private Virtuoso adapter's exact optional peer to `react-virtuoso@4.18.24`; consuming projects must install the matching Virtuoso version.
 - Updated React compatibility coverage to 19.3.1 and the Lucide and Virtuoso integration pins to 1.76.0 and 4.18.23. Consumers of the private Virtuoso adapter must install `react-virtuoso@4.18.23` to match its exact optional peer.
