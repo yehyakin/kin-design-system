@@ -7,7 +7,7 @@ Status: generated, non-normative, review state derived from locale inputs
 ## Review boundary
 
 - KIN contract: `3.0.5` (`development`)
-- Bundle input-set checksum: `a1aa555cf9db9d00695d6e41bc965881009f82efc80c28a3983c73da2abe9964`
+- Bundle input-set checksum: `7e4289a5c28d90f3cdc00915645a8b84b24fb55326bacf7d40548be15da869c2`
 - Scope: exact English and Simplified Chinese copy used by the Agent Snapshot matrix.
 - This packet changes no publication state. Current attestations are consumed separately by `/next/`, release-export, and promotion gates.
 - A human reviewer must compare every localized record with its exact normative source before a separate attestation change updates `distribution/locales/*.json`.

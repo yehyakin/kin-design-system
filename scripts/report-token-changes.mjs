@@ -8,7 +8,7 @@ import { parseMotionTokens } from "./motion-tokens.mjs";
 const root = process.cwd();
 const base = process.argv.slice(2).find((argument) => !argument.startsWith("--")) ?? "HEAD";
 const asJson = process.argv.includes("--json");
-const packageVersion = "0.3.0";
+const packageVersion = "0.5.0";
 const npx = process.platform === "win32" ? "npx.cmd" : "npx";
 
 function run(command, args, options = {}) {

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { MATERIAL_ROLES, resolveThemeMaterial } from "./material-tokens.mjs";
+import { colorHex, lineHeightPx } from "./lib/dtcg-values.mjs";
 
 const root = process.cwd();
 const source = path.join(root, "tokens", "kin.tokens.json");
@@ -116,10 +117,10 @@ function generate() {
       `Color/${name.replaceAll("-", " ")}`,
       "COLOR",
       [
-        [colorModeIds[0], colorFromHex(tokenValue(light).hex)],
-        [colorModeIds[1], colorFromHex(tokenValue(dark).hex)],
-        [colorModeIds[2], colorFromHex(tokenValue(lightContrast).hex)],
-        [colorModeIds[3], colorFromHex(tokenValue(darkContrast).hex)],
+        [colorModeIds[0], colorFromHex(colorHex(tokenValue(light)))],
+        [colorModeIds[1], colorFromHex(colorHex(tokenValue(dark)))],
+        [colorModeIds[2], colorFromHex(colorHex(tokenValue(lightContrast)))],
+        [colorModeIds[3], colorFromHex(colorHex(tokenValue(darkContrast)))],
       ],
       {
         scopes: ["ALL_SCOPES"],
@@ -158,7 +159,7 @@ function generate() {
     createVariable(payload, typeCollection, `${prefix}/font weight`, "FLOAT", [[typeModeId, value.fontWeight]], {
       scopes: ["FONT_WEIGHT"],
     });
-    createVariable(payload, typeCollection, `${prefix}/line height`, "FLOAT", [[typeModeId, value.lineHeight]], {
+    createVariable(payload, typeCollection, `${prefix}/line height`, "FLOAT", [[typeModeId, lineHeightPx(value)]], {
       scopes: ["LINE_HEIGHT"],
     });
     createVariable(payload, typeCollection, `${prefix}/letter spacing`, "FLOAT", [[typeModeId, numberValue({ $value: value.letterSpacing })]], {

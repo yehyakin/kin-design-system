@@ -1,4 +1,5 @@
 import { compareCodePoints } from "./canonical-content.mjs";
+import { colorHex, lineHeightPx } from "./dtcg-values.mjs";
 import { resolveThemeMaterial } from "../material-tokens.mjs";
 
 export const THEME_KEYS = Object.freeze([
@@ -40,7 +41,7 @@ export function resolveThemeColors(tokens, theme, contrast) {
     const token = contrast === "more" && tokens.color[overrideName] ? tokens.color[overrideName] : tokens.color[baseName];
     const value = valueOf(token, token ? (contrast === "more" && tokens.color[overrideName] ? overrideName : baseName) : baseName);
     if (!value || typeof value !== "object" || typeof value.hex !== "string") throw new Error(`Color token ${baseName} has no hex value`);
-    colors[key] = value.hex.toLowerCase();
+    colors[key] = colorHex(value);
   }
   return colors;
 }
@@ -54,7 +55,7 @@ export function resolveSharedTokens(tokens) {
       font_family: value.fontFamily,
       font_size: dimension(value.fontSize),
       font_weight: value.fontWeight,
-      line_height: value.lineHeight,
+      line_height: lineHeightPx(value),
       letter_spacing: dimension(value.letterSpacing),
     };
   }

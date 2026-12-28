@@ -494,8 +494,9 @@ test("Agent distribution is deterministic, complete, and recipe-free", () => {
       const base = snapshotByMode.get(`${locale}|${theme}|normal`);
       const contrast = snapshotByMode.get(`${locale}|${theme}|more`);
       for (const key of THEME_KEYS) {
-        const baseValue = first.context.tokens.color[`${theme}-${key}`].$value.hex.toLowerCase();
-        const override = first.context.tokens.color[`contrast-${theme}-${key}`]?.$value.hex.toLowerCase();
+        const expectedHex = (value) => value && `${value.hex.toLowerCase()}${value.alpha < 1 ? Math.round(value.alpha * 255).toString(16).padStart(2, "0") : ""}`;
+        const baseValue = expectedHex(first.context.tokens.color[`${theme}-${key}`].$value);
+        const override = expectedHex(first.context.tokens.color[`contrast-${theme}-${key}`]?.$value);
         assert.equal(base.colors[key], baseValue);
         assert.equal(contrast.colors[key], override ?? baseValue);
       }

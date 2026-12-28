@@ -5,6 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { contractChecksum } from "../scripts/contract-checksum.mjs";
+import { colorHex, lineHeightPx } from "../scripts/lib/dtcg-values.mjs";
+import { resolveSharedTokens, resolveThemeColors } from "../scripts/lib/theme-tokens.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const kinVersion = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
@@ -47,7 +49,7 @@ test("Figma export is a create-only Variables REST payload", () => {
   assert.deepEqual(dtcg.motion["ease-standard"].$value, [0.2, 0, 0, 1]);
   assert.equal(dtcg.material["dark-edge-highlight"].$value.hex, "#ffffff08");
   assert.equal(dtcg.material["dark-shadow-floating"].$value, "0 18px 44px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.28)");
-  assert.match(tailwind, /--font-body: Inter, Geist, "SF Pro Text"/);
+  assert.match(tailwind, /--font-body: "Inter", "Geist", "SF Pro Text"/);
   assert.match(tailwind, /--duration-fast: 140ms/);
   assert.match(tailwind, /--ease-standard: cubic-bezier\(0\.2, 0, 0, 1\)/);
   assert.match(tailwind, /--shadow-floating: var\(--material-dark-shadow-floating\)/);
@@ -83,6 +85,27 @@ test("Figma export is a create-only Variables REST payload", () => {
     } else if (variable.resolvedType === "FLOAT") assert.equal(typeof item.value, "number");
     else if (variable.resolvedType === "STRING") assert.equal(typeof item.value, "string");
   }
+});
+
+test("DTCG consumers preserve alpha and pixel line heights", () => {
+  assert.equal(colorHex({ hex: "#ABCDEF", alpha: 0.1 }), "#abcdef1a");
+  assert.equal(colorHex({ hex: "#abcdef", alpha: 0 }), "#abcdef00");
+  assert.equal(colorHex({ hex: "#abcdef", alpha: 1 }), "#abcdef");
+  assert.equal(colorHex({ hex: "#ABCDEF80" }), "#abcdef80");
+  assert.equal(colorHex({ hex: "#abcdef" }), "#abcdef");
+  assert.throws(() => colorHex(null), /hex color/);
+  assert.throws(() => colorHex({ hex: "#abcdef", alpha: 2 }), /alpha/);
+  assert.equal(lineHeightPx({ fontSize: { value: 14, unit: "px" }, lineHeight: 22 / 14 }), 22);
+  assert.equal(lineHeightPx({ fontSize: { value: 1, unit: "rem" }, lineHeight: 1.5 }), 24);
+  assert.throws(() => lineHeightPx({}), /line height/);
+  assert.deepEqual(resolveSharedTokens({}).typography, {});
+  const tokens = JSON.parse(fs.readFileSync(path.join(root, "tokens", "kin.tokens.json"), "utf8"));
+  assert.equal(resolveThemeColors(tokens, "light", "normal")["surface-hover"], "#14161a0b");
+  assert.equal(resolveSharedTokens(tokens).typography.body.line_height, 22);
+  const payload = JSON.parse(fs.readFileSync(path.join(root, "tokens", "kin.figma.variables.json"), "utf8"));
+  const variable = (name) => payload.variables.find((item) => item.name === name).id;
+  assert.equal(payload.variableModeValues.find((item) => item.variableId === variable("Color/surface hover")).value.a, 11 / 255);
+  assert.equal(payload.variableModeValues.find((item) => item.variableId === variable("Typography/body/line height")).value, 22);
 });
 
 test("adoption initializer is non-destructive and checker accepts a completed record", () => {

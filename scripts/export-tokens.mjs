@@ -55,6 +55,16 @@ function generate(format) {
   }
   if (format === "dtcg") {
     const payload = JSON.parse(generated);
+    const leadingValues = new Map([...generate("css-tailwind").matchAll(/--leading-([\w-]+):\s*([\d.]+)(px|rem|em)?;/g)]
+      .map((match) => [match[1], match]));
+    for (const [name, token] of Object.entries(payload.typography ?? {})) {
+      const leading = leadingValues.get(name.replaceAll(".", "-"));
+      if (!leading) throw new Error(`Missing CSS line height for ${name}`);
+      const value = token.$value;
+      const size = value.fontSize.value * (value.fontSize.unit === "rem" ? 16 : 1);
+      const height = Number(leading[2]);
+      value.lineHeight = !leading[3] || leading[3] === "em" ? height : height * (leading[3] === "rem" ? 16 : 1) / size;
+    }
     payload.motion = motionToDtcg(motionTokens);
     payload.material = materialToDtcg(materialTokens);
     return `${JSON.stringify(payload, null, 2)}\n`;
