@@ -18,7 +18,7 @@
     "contract_path": "DESIGN.md",
     "checksum_algorithm": "sha256",
     "checksum": "887a0843f09c7506582e4417a859fb82e40b38c4cbbe5091a8e62de8549759fc",
-    "input_set_checksum": "6ba8df9572c047ea111e4b2955938ff16e62c46e44d1f1f33ba473808a8016fe",
+    "input_set_checksum": "7e4289a5c28d90f3cdc00915645a8b84b24fb55326bacf7d40548be15da869c2",
     "ref": "main",
     "revision_status": "mutable",
     "inputs": [
@@ -95,12 +95,12 @@
       {
         "path": "integrations/catalog.json",
         "role": "machine-catalog",
-        "sha256": "12bd67e03fd273b4b30bf7902b0dad3239c63da8c0c8d28008156444dfe15164"
+        "sha256": "b438e4f412d385ae6f5ff50ba47a784aa583b092a79dbbd5e98ffd816a85982a"
       },
       {
         "path": "package.json",
         "role": "lifecycle-metadata",
-        "sha256": "47ff6cbaca448b603a3ef845aaa44423c33f7a5fd9cb325ad879ce703fb4471c"
+        "sha256": "1c662b2b1f2725d4aa05cfba952a970ba90bf8124ad1d60ffccb38dc9ce48eda"
       },
       {
         "path": "pages/catalog.json",
@@ -308,7 +308,7 @@
         "runtime-integrated": 7,
         "visual-integrated": 1
       },
-      "source_sha256": "12bd67e03fd273b4b30bf7902b0dad3239c63da8c0c8d28008156444dfe15164"
+      "source_sha256": "b438e4f412d385ae6f5ff50ba47a784aa583b092a79dbbd5e98ffd816a85982a"
     },
     "recipes": null
   },
@@ -329,7 +329,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.dark.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "ccbfde5655843430956464049a746c0e068009c035903f7dee5b1687ea4fec3d"
+      "sha256": "aa4ba449a90d5f4b58c54ccd40eac30a42778c7d25ac14ae2eb863907b743638"
     },
     {
       "id": "design-en-dark",
@@ -342,7 +342,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.dark.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "e6c36a9916e2c011eb94c5e872f9690ce5d4129cb52e176e5668571ed0406c09"
+      "sha256": "a4310692a8147244b64b02ee4c174e5b36f185f0505f5992d53c163172f5b115"
     },
     {
       "id": "design-en-light-high-contrast",
@@ -355,7 +355,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "56896ea0367f330fb0b9986941addf512616b7da0f0b46f85cbbf97f32ddb32d"
+      "sha256": "991c4f55d0b56109cfb3e2df1fc4ade601545f8c7a61893c1c6919331194a277"
     },
     {
       "id": "design-en-light",
@@ -368,7 +368,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/design.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "8e831dc59fa3c5cbb8c1e2f1f14bef530db7fd9f031ab381d9214c7dcc634423"
+      "sha256": "244d6a03fd99e45a23ead209427c989b0d17a07e9d67f1b5c70fe8d367021ac2"
     },
     {
       "id": "schema-alias_manifest",
@@ -451,7 +451,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.dark.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "150e285f450a4fdcce470d10630185e56d1dde02dd164c5ba2cc7facb933c843"
+      "sha256": "19c3b91f9a9c4f55da3bc8becd30884bca27af5a4803308194eb22eeabda9be2"
     },
     {
       "id": "design-zh-cn-dark",
@@ -464,7 +464,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.dark.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "e916ce7cff7475864cff740f3d65d2570490c42628ce6f3767ee27400a789c20"
+      "sha256": "bd26d5222fbf7a479a38490f1a9bc5b2b427705fd32e731fe3110c3a99a4d1a6"
     },
     {
       "id": "design-zh-cn-light-high-contrast",
@@ -477,7 +477,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.high-contrast.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "fd40d367ee72a7fcc9e5c3add5bfe9f616f07babdc841fc50113c31e07394a15"
+      "sha256": "71eab7113a242199202ef2ea7533c340dc100685b7a077f8750b9a2eb65bbc6e"
     },
     {
       "id": "design-zh-cn-light",
@@ -490,7 +490,7 @@
       "public_url": "https://yehyakin.github.io/kin-design-system/next/zh/design.md",
       "media_type": "text/markdown; charset=utf-8",
       "normative": false,
-      "sha256": "731ac778a70a5a8c9b059c7521576e95e1661ad11ff67c24765eb9125c679671"
+      "sha256": "879300e8fd9df2fc183a47ebeb5227ae3505afc4f902e890a7c7a591165335b2"
     }
   ]
 }
